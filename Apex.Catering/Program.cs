@@ -6,6 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();  // Register controllers with the framework
 builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -13,7 +14,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
-    
+    app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "Caterting.Api v1");
