@@ -1,3 +1,4 @@
+using Apex.Catering.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();  // Register controllers with the framework
 builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddDbContext<CateringDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 
 var app = builder.Build();
 
