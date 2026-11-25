@@ -16,12 +16,5 @@ namespace Apex.Catering.Data
         [Precision(18, 2)]
         public decimal UnitPrice { get; set; }
 
-        public FoodItems(int foodId, string description, decimal unitprice)
-        {
-            FoodId = foodId;
-            Description = description;
-            UnitPrice = unitprice;
-        }
-
     }
 }

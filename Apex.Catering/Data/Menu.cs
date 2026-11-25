@@ -11,11 +11,6 @@ namespace Apex.Catering.Data
         [Required]
         [MaxLength(75)]
         public string MenuName { get; set; }
-        public Menu(int menuId, string menuName)
-        {
-            MenuId = menuId;
-            MenuName = menuName;
-        }
 
         }
     }
