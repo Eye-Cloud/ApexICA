@@ -20,7 +20,7 @@ public class MenuController : ControllerBase
     }
 
     // GET: api/Menu/5
-    [HttpGet("{menuid}")]
+    [HttpGet("{menuid}:int")]
     public async Task<ActionResult<Menu>> GetMenu(int menuid)
     {
         var menu = await _context.Menu.FindAsync(menuid);

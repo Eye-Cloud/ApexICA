@@ -20,7 +20,7 @@ public class FoodItemsController : ControllerBase
     }
 
     // GET: api/FoodItems/5
-    [HttpGet("{foodid}")]
+    [HttpGet("{foodid}:int")]
     public async Task<ActionResult<FoodItems>> GetFoodItems(int foodid)
     {
         var fooditems = await _context.FoodItems.FindAsync(foodid);

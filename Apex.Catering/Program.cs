@@ -7,9 +7,14 @@ var connectionString = builder.Configuration.GetConnectionString("CateringDbCont
 // Add services to the container.
 
 builder.Services.AddControllers();  // Register controllers with the framework
-builder.Services.AddOpenApi();      // Register OpenAPI/Swagger services
+
+builder.Services.AddOpenApi(options =>
+    options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_0
+);
+
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<CateringDbContext>();
+builder.Services.AddScoped<DbTestDataInitialiser>();
 
 var app = builder.Build();
 
@@ -17,6 +22,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    AddTestData(app);
     app.UseSwagger();
     app.UseSwaggerUI(options =>
     {
@@ -28,3 +34,13 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
+
+void AddTestData(IHost app)
+{
+    using (var scope = app.Services.CreateScope())
+    {
+        var services = scope.ServiceProvider;
+        var initialiser = services.GetRequiredService<DbTestDataInitialiser>();
+        initialiser.Initialise();
+    }
+}
